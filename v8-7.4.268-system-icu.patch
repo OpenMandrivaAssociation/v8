@@ -1,19 +1,18 @@
-diff -up v8-8.4.154/BUILD.gn.2~ v8-8.4.154/BUILD.gn
---- v8-8.4.154/BUILD.gn.2~	2020-04-24 16:18:31.786032144 +0200
-+++ v8-8.4.154/BUILD.gn	2020-04-24 16:26:55.808244463 +0200
-@@ -1274,7 +1274,6 @@ if (v8_verify_torque_generation_invarian
+--- v8-15.1.206.10/BUILD.gn
++++ v8-15.1.206.10/BUILD.gn
+@@ -2547,7 +2547,6 @@ if (v8_verify_torque_generation_invarian
  
  group("v8_maybe_icu") {
    if (v8_enable_i18n_support) {
--    public_deps = [ "//third_party/icu" ]
+-    public_deps = [ v8_icu_path ]
    }
  }
  
-@@ -4253,9 +4254,12 @@ if (v8_enable_i18n_support) {
-       deps = [
+@@ -8129,9 +8128,12 @@ if (v8_enable_i18n_support) {
          ":v8_libbase",
+         ":v8_shared_internal_headers",
          "//build/win:default_exe_manifest",
--        "//third_party/icu",
+-        v8_icu_path,
        ]
  
 +      libs = [ "icuuc", "icui18n" ]
@@ -23,29 +22,38 @@ diff -up v8-8.4.154/BUILD.gn.2~ v8-8.4.154/BUILD.gn
        configs = [ ":internal_config" ]
      }
    }
-diff -up v8-8.4.154/test/cctest/BUILD.gn.2~ v8-8.4.154/test/cctest/BUILD.gn
---- v8-8.4.154/test/cctest/BUILD.gn.2~	2020-04-24 16:18:31.786032144 +0200
-+++ v8-8.4.154/test/cctest/BUILD.gn	2020-04-24 16:27:28.288664191 +0200
-@@ -413,7 +413,8 @@ v8_source_set("cctest_sources") {
+--- v8-15.1.206.10/test/cctest/BUILD.gn
++++ v8-15.1.206.10/test/cctest/BUILD.gn
+@@ -333,7 +333,8 @@ v8_cluster_source_set("cctest_sources")
  
    if (v8_enable_i18n_support) {
      defines += [ "V8_INTL_SUPPORT" ]
--    public_deps += [ "//third_party/icu" ]
+-    public_deps += [ v8_icu_path ]
 +    libs = [ "icuuc", "icui18n" ]
 +    defines += [ "USING_SYSTEM_ICU=1" ]
-   } else {
-     sources -= [ "test-intl.cc" ]
    }
-diff -up v8-8.4.154/tools/debug_helper/BUILD.gn.omv~ v8-8.4.154/tools/debug_helper/BUILD.gn
---- v8-8.4.154/tools/debug_helper/BUILD.gn.omv~	2020-04-24 16:40:39.888209875 +0200
-+++ v8-8.4.154/tools/debug_helper/BUILD.gn	2020-04-24 16:41:07.189579862 +0200
-@@ -92,7 +92,8 @@ v8_component("v8_debug_helper") {
  
-   configs = [ ":internal_config" ]
-   if (v8_enable_i18n_support) {
--    configs += [ "//third_party/icu:icu_config" ]
+   cflags = []
+--- v8-15.1.206.10/tools/debug_helper/BUILD.gn
++++ v8-15.1.206.10/tools/debug_helper/BUILD.gn
+@@ -103,9 +103,6 @@ if (v8_enable_temporal_support) {
+ }
+ 
+ _debug_helper_extra_configs = [ "//build/config/compiler:rtti" ]
+-if (v8_enable_i18n_support) {
+-  _debug_helper_extra_configs += [ "$v8_icu_path:icu_config" ]
+-}
+ 
+ _debug_helper_remove_configs = [ "//build/config/compiler:no_rtti" ]
+ 
+@@ -118,6 +115,10 @@ v8_component("v8_debug_helper_internal")
+ 
+   configs = [ ":internal_config" ] + _debug_helper_extra_configs
+   remove_configs = _debug_helper_remove_configs
++  if (v8_enable_i18n_support) {
 +    defines = [ "USING_SYSTEM_ICU=1" ]
 +    libs = [ "icuuc", "icui18n" ]
-   }
++  }
+ }
  
-   remove_configs = [ "//build/config/compiler:no_rtti" ]
+ group("v8_debug_helper") {

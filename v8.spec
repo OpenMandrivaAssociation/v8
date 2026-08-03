@@ -4,8 +4,8 @@
 %define devname %mklibname -d v8
 
 Name:		v8
-Version:	8.4.154
-Release:	2
+Version:	15.1.206.10
+Release:	1
 Summary:	JavaScript Engine
 Group:		System/Libraries
 License:	BSD
