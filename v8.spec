@@ -24,7 +24,7 @@ BuildRequires:	pkgconfig(gmodule-2.0)
 BuildRequires:	pkgconfig(gobject-2.0)
 BuildRequires:	pkgconfig(gthread-2.0)
 BuildRequires:	readline-devel
-BuildRequires:	python2-devel
+BuildRequires:	pkgconfig(python)
 BuildRequires:	atomic-devel
 BuildRequires:	clang
 BuildRequires:	ninja
@@ -52,21 +52,13 @@ Provides:	v8-devel = %{EVRD}
 %description -n %{devname}
 Development headers and libraries for v8.
 
-%package -n python2-%{name}
-Summary:	Python libraries from v8
-Requires:	%{name} = %{EVRD}
-Group:		Development/Python
-
-%description -n python2-%{name}
-Python libraries from v8.
-
 %prep
 %setup -q -n %{name}-%{version}
 %autopatch -p1
 
 rm -rf build/linux/debian* third_party/icu
 
-ln -s /usr/bin/python2 python
+ln -s /usr/bin/python python
 export PATH=`pwd`:$PATH
 
 %build
